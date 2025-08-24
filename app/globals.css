@@ -1,0 +1,587 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gradient: linear-gradient(135deg, #ff008c 0%, #7a5cff 40%, #00f5ff 100%);
+  --color-bg: #030303;
+  --color-surface: rgba(255,255,255,0.05);
+  --color-border: rgba(255,255,255,0.10);
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-accent-cyan: #00f5ff;
+  --color-accent-pink: #ff008c;
+  --color-accent-purple: #7a5cff;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, rgba(122, 92, 255, 0.15), transparent 60%),
+    radial-gradient(circle at 80% 60%, rgba(0, 245, 255, 0.15), transparent 60%),
+    #030303;
+}
+
+/* ================= Light Theme Overrides ================ */
+html.light {
+  /* ===== Light Theme C: Subtle Pastel Tech ===== */
+  --color-bg: #ffffff;               /* base canvas */
+  --color-bg-soft: #f2f6fa;          /* alt section */
+  --color-surface: #ffffff;          /* cards */
+  --color-surface-alt: #f2f6fa;      /* muted panel */
+  --color-border: #d6dee7;           /* primary border */
+  --color-border-soft: #e4ebf2;      /* hairline */
+  --color-text-primary: #1e2430;     /* strong body */
+  --color-text-secondary: #566274;   /* paragraph */
+  --color-text-tertiary: #6b7785;    /* muted labels */
+  --color-accent-sky: #0ea5e9;       /* cool sky */
+  --color-accent-violet: #6366f1;    /* soft violet */
+  --color-accent-fuchsia: #d946ef;   /* pastel fuchsia */
+  --gradient: linear-gradient(135deg,var(--color-accent-sky) 0%, var(--color-accent-violet) 55%, var(--color-accent-fuchsia) 100%);
+  --shadow-color: 212 30% 62%;       /* reference for shadow utilities */
+}
+
+html.light body {
+  background:
+    radial-gradient(circle at 11% 17%, rgba(99,102,241,0.05), transparent 55%),
+    radial-gradient(circle at 88% 72%, rgba(14,165,233,0.06), transparent 60%),
+    linear-gradient(#ffffff,#ffffff);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Force base copy elements to use dark text in light mode */
+html.light p,
+html.light li,
+html.light span:not([class*="text-neon"]):not([class*="text-\["], [class*="text-gray-"]),
+html.light .prose { color: var(--color-text-primary); }
+
+/* Refine gray utility overrides to reduce washed-out appearance */
+/* Neutral gray scale alignment */
+html.light .text-gray-300 { color: var(--color-text-secondary) !important; }
+html.light .text-gray-400 { color: var(--color-text-tertiary) !important; }
+html.light .text-gray-500 { color: #758190 !important; }
+
+/* Text / general */
+html.light .neon-text { filter: none; }
+
+/* Surfaces & borders */
+html.light .border-white\/10 { border-color: var(--color-border-soft) !important; }
+
+/* Cards */
+html.light .animated-border::after { opacity:0.24; filter:brightness(.95); }
+html.light .animated-border:hover::after { opacity:0.46; }
+html.light .hover-elevate:hover { box-shadow: 0 5px 16px -4px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.03); }
+
+/* Tag / chip glow recolor */
+html.light .tag-chip::before { background: radial-gradient(circle at 50% 50%, rgba(14,165,233,0.25), transparent 70%); }
+
+/* Inputs */
+html.light .animated-input-border > .field-inner { background: var(--color-surface); border-color: var(--color-border-soft); }
+html.light .animated-input-border:focus-within > .field-inner { background: var(--color-surface); border-color: var(--color-accent-sky); }
+
+/* Accents substitution */
+html.light .text-neon-cyan { color: var(--color-accent-sky) !important; }
+html.light .text-neon-pink { color: var(--color-accent-fuchsia) !important; }
+html.light .text-neon-purple { color: var(--color-accent-violet) !important; }
+html.light .bg-neon-pink\/20 { background-color: color-mix(in srgb,var(--color-accent-fuchsia) 20%, transparent) !important; }
+html.light .bg-neon-cyan\/10 { background-color: color-mix(in srgb,var(--color-accent-sky) 10%, transparent) !important; }
+html.light .bg-neon-cyan\/20 { background-color: color-mix(in srgb,var(--color-accent-sky) 20%, transparent) !important; }
+
+/* Headings & Subheadings (Light Theme) */
+html.light h1,
+html.light h2 {
+  background: linear-gradient(120deg, var(--color-accent-sky), var(--color-accent-violet) 60%, var(--color-accent-fuchsia));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.05));
+}
+html.light h3 { color: var(--color-accent-violet); }
+html.light h4 { color: #374b66; }
+html.light h5, html.light h6 { color: #3d4e5e; }
+
+/* Emphasize gradient headings that also use neon-text */
+html.light .neon-text { 
+  background: linear-gradient(120deg, var(--color-accent-sky), var(--color-accent-violet) 55%, var(--color-accent-fuchsia));
+  filter: drop-shadow(0 1px 2px rgba(99, 102, 241, 0.3));
+}
+
+/* Section subheading / descriptive lines */
+html.light .section-subtle { color: var(--color-text-secondary) !important; }
+html.light .section-muted { color: var(--color-text-tertiary) !important; }
+
+/* Footer adjustments */
+html.light footer { color: var(--color-text-tertiary); }
+html.light footer a { color: var(--color-text-secondary); }
+html.light footer a:hover { color: var(--color-accent-sky); }
+
+/* Alt section helper (apply class on a wrapper) */
+.light-section-alt { background: var(--color-bg-soft); }
+.light-surface-alt { background: var(--color-surface-alt); }
+.light-border { border-color: var(--color-border) !important; }
+.light-border-soft { border-color: var(--color-border-soft) !important; }
+
+/* Accent ring utility */
+.ring-accent-light { box-shadow: 0 0 0 2px color-mix(in srgb,var(--color-accent-violet) 60%, transparent); }
+
+/* Scrollbar (light) */
+html.light ::-webkit-scrollbar-track { background: #eef2f8; }
+html.light ::-webkit-scrollbar-thumb { background: linear-gradient(var(--color-accent-violet), var(--color-accent-sky)); }
+
+/* Base styles and dark mode */
+
+.neon-text {
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(122, 92, 255, 0.6));
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 0.75rem;
+  background: var(--gradient);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.card-glow {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 40px -10px rgba(122, 92, 255, 0.5);
+}
+
+/* ===================== Advanced Animation Utilities ===================== */
+@keyframes float-slow {
+  0% {
+    transform: translateY(0)
+  }
+
+  50% {
+    transform: translateY(-10px)
+  }
+
+  100% {
+    transform: translateY(0)
+  }
+}
+
+@keyframes wave {
+  0% {
+    transform: rotate(0deg)
+  }
+
+  10% {
+    transform: rotate(14deg)
+  }
+
+  20% {
+    transform: rotate(-8deg)
+  }
+
+  30% {
+    transform: rotate(14deg)
+  }
+
+  40% {
+    transform: rotate(-4deg)
+  }
+
+  50% {
+    transform: rotate(10deg)
+  }
+
+  60% {
+    transform: rotate(0deg)
+  }
+
+  100% {
+    transform: rotate(0deg)
+  }
+}
+
+@keyframes letterWave {
+  0%,
+  100% {
+    transform: translateY(0)
+  }
+
+  20% {
+    transform: translateY(-14px)
+  }
+
+  40% {
+    transform: translateY(0)
+  }
+}
+
+/* Wave text utility */
+.wave-text span {
+  display: inline-block;
+  animation: letterWave 2.6s ease-in-out infinite;
+}
+
+.wave-text span:nth-child(odd) {
+  animation-duration: 2.8s;
+}
+
+.wave-text span {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-text span {
+    animation: none !important;
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(122, 92, 255, 0.4)
+  }
+
+  70% {
+    box-shadow: 0 0 0 12px rgba(122, 92, 255, 0)
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(122, 92, 255, 0)
+  }
+}
+
+@keyframes rotate-sheen {
+  0% {
+    transform: rotate(0deg)
+  }
+
+  100% {
+    transform: rotate(360deg)
+  }
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: 0% 50%
+  }
+
+  100% {
+    background-position: 200% 50%
+  }
+}
+
+@keyframes border-pan {
+  0% {
+    background-position: 0% 50%
+  }
+
+  50% {
+    background-position: 100% 50%
+  }
+
+  100% {
+    background-position: 0% 50%
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%
+  }
+
+  50% {
+    background-position: 100% 50%
+  }
+
+  100% {
+    background-position: 0% 50%
+  }
+}
+
+@keyframes gradient-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0)
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0)
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px)
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+@keyframes glow-trace {
+  0% {
+    stroke-dashoffset: 260
+  }
+
+  100% {
+    stroke-dashoffset: 0
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.8s ease-out infinite;
+}
+
+.animate-shimmer-text {
+  background-size: 200% 200%;
+  animation: shimmer-text 3.5s linear infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out both;
+}
+
+/* Animated gradient for individual hero letters */
+.color-wave-letter {
+  background: linear-gradient(120deg, #ff008c, #7a5cff, #00f5ff, #ff008c);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s linear infinite;
+  will-change: background-position, transform;
+  filter: drop-shadow(0 0 6px rgba(122, 92, 255, 0.55));
+}
+
+html.light .color-wave-letter {
+  background: var(--gradient);
+  background-size: 300% 300%;
+  filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.2));
+}
+
+/* Faster on hover for subtle interactivity */
+h1:hover .color-wave-letter {
+  animation-duration: 3s;
+}
+
+/* Gradient border animation for interactive cards */
+.animated-border {
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #ff008c, #7a5cff, #00f5ff, #ff008c);
+  background-size: 300% 300%;
+  animation: border-pan 6s linear infinite;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity .4s;
+}
+
+html.light .animated-border::after {
+  background: var(--gradient);
+  background-size: 300% 300%;
+}
+
+.animated-border:hover::after {
+  opacity: 1;
+  animation-duration: 3s;
+}
+
+/* Hover elevation & subtle tilt */
+.hover-elevate {
+  transition: transform .5s cubic-bezier(.19, 1, .22, 1), box-shadow .5s;
+}
+
+.hover-elevate:hover {
+  transform: translateY(-6px) rotateX(4deg) rotateY(-4deg);
+  box-shadow: 0 10px 30px -5px rgba(0, 245, 255, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+html.light .hover-elevate:hover {
+  transform: translateY(-5px) rotateX(3deg) rotateY(-3deg);
+  box-shadow: 0 10px 24px -5px rgba(14, 165, 233, 0.18), 0 0 0 1px var(--color-border-soft);
+}
+
+/* Hover gradient text effect (hero description) */
+.hover-gradient-text {
+  position: relative;
+  background: linear-gradient(120deg, #b5b5b5, #b5b5b5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #d1d5db;
+  /* tailwind gray-300 */
+  transition: background-position .9s ease, color .6s ease, filter .6s ease;
+  background-size: 200% 200%;
+}
+
+.hover-gradient-text:hover {
+  background: linear-gradient(120deg, #ff008c, #7a5cff, #00f5ff, #ff008c);
+  background-size: 300% 300%;
+  animation: gradient-shift 5s linear infinite;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.35));
+}
+
+html.light .hover-gradient-text:hover {
+  background: var(--gradient);
+  background-size: 300% 300%;
+  animation: gradient-shift 5s linear infinite;
+  color: transparent;
+  filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-gradient-text:hover {
+    animation: none;
+  }
+}
+
+/* Neon underline on hover */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #ff008c, #00f5ff);
+  border-radius: 2px;
+  transition: width .45s cubic-bezier(.19, 1, .22, 1);
+}
+
+html.light .link-underline::after {
+  background: linear-gradient(90deg, var(--color-accent-fuchsia), var(--color-accent-sky));
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Text reveal (clip wipe) */
+.reveal-text {
+  display: inline-block;
+  position: relative;
+}
+
+.reveal-text>span {
+  display: inline-block;
+  animation: gradient-wipe 1s ease forwards;
+  background: linear-gradient(90deg, #fff, #ffedf7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+html.light .reveal-text>span {
+  background: linear-gradient(90deg, #1e2430, #2b3948);
+}
+
+/* Glass morph accent */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html.light .glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95));
+  border: 1px solid var(--color-border-soft);
+}
+
+/* Interactive tag hover glow */
+.tag-chip {
+  position: relative;
+  transition: color .35s;
+}
+
+.tag-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 245, 255, 0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity .4s;
+  filter: blur(12px);
+}
+
+.tag-chip:hover::before {
+  opacity: 1;
+}
+
+.tag-chip:hover {
+  color: #00f5ff;
+}
+
+html.light .tag-chip:hover {
+  color: var(--color-accent-sky);
+}
+
+/* Prefers reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .animate-shimmer-text,
+  .animate-fade-in-up,
+  .animated-border::after {
+    animation: none !important;
+  }
+
+  .hover-elevate:hover {
+    transform: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#7a5cff, #ff008c);
+  border-radius: 6px;
+}
+
+/* Animated input border wrapper */
+.animated-input-border { position: relative; border-radius: 0.9rem; padding: 1px; background: linear-gradient(120deg,#ff008c,#7a5cff,#00f5ff,#ff008c); background-size:300% 300%; animation: border-pan 9s linear infinite; transition: animation-duration .5s, box-shadow .5s, filter .6s; }
+html.light .animated-input-border { background: var(--gradient); }
+
+.animated-input-border:before { content:""; position:absolute; inset:0; border-radius:inherit; background:inherit; filter: blur(18px); opacity:0; transition: opacity .6s; pointer-events:none; }
+.animated-input-border:hover:before, .animated-input-border:focus-within:before { opacity:0.5; }
+.animated-input-border:hover, .animated-input-border:focus-within { animation-duration:4s; box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 6px 26px -6px rgba(0,245,255,0.4); }
+html.light .animated-input-border:hover, html.light .animated-input-border:focus-within { animation-duration:4s; box-shadow: 0 0 0 1px var(--color-border), 0 6px 26px -6px rgba(14,165,233,0.25); }
+
+.animated-input-border > .field-inner { position:relative; z-index:1; border-radius:calc(0.9rem - 1px); background: rgba(18,18,30,0.85); backdrop-filter: blur(6px); border:1px solid rgba(255,255,255,0.08); transition: border-color .35s, background .6s; }
+.animated-input-border:focus-within > .field-inner { border-color: rgba(0,245,255,0.55); background: rgba(18,18,30,0.95); }
+.animated-input-border input, .animated-input-border textarea { width:100%; background:transparent; border:none; outline:none; }
+@media (prefers-reduced-motion: reduce) { .animated-input-border { animation:none; } }
